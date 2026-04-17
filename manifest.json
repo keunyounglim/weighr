@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Weighr",
+  "version": "0.2.0",
+  "description": "채용 공고를 자동 저장하고 JD를 비교 분석해주는 익스텐션",
+
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "https://www.wanted.co.kr/*",
+    "https://wanted.co.kr/*",
+    "https://api.anthropic.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.wanted.co.kr/*",
+        "https://wanted.co.kr/*"
+      ],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+
+  "action": {
+    "default_title": "Weighr",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
